@@ -1,24 +1,7 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
-#include <string.h>
 #include <math.h>
-#include <locale.h>
-
-#define STATE_NORMAL   0
-#define STATE_WARNING  1
-
-#define LINE_OK     0
-#define LINE_EMPTY  1
-#define LINE_BAD    2
-#define LINE_RANGE  3
-
-#define N           70
-#define X_MIN       1.0
-#define X_MAX       8.0
-#define SIZE        100
-#define FILES_COUNT 4
-
-
+#include "header.h"
 
 double calc_q(double x)
 {
@@ -66,6 +49,7 @@ int read_int(void)
         return -1;
     return n;
 }
+
 int ask_double(double* value)
 {
     char buf[SIZE];
@@ -146,7 +130,7 @@ void process_file(char* filename, double q0, double delta_q, int show_all)
         return;
     }
     printf("Конец файла. Итого записей: %d (верных %d, ошибочных %d).\n",
-        count_ok + count_bad, count_ok, count_bad);
+           count_ok + count_bad, count_ok, count_bad);
     printf("НОРМА: %d, ПРЕДУПРЕЖДЕНИЕ: %d.\n", count_norm, count_warn);
     if (count_ok + count_bad != N)
         printf("Внимание: по заданию ожидалось %d измерений.\n", N);
