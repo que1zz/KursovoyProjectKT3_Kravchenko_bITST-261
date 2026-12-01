@@ -67,6 +67,8 @@ int main(void)
                         strcpy(filename, buf);
                 }
             }
+            else {printf("Нет такого пункта, файл не изменён.\n");}
+            break;
         case 2:
             printf("Новое Q0: ");
             if (!ask_double(&new_q0)) {
@@ -137,11 +139,15 @@ int parse_line(char* line, double* x)
 
 int read_int(void)
 {
-    int x;
-    scanf("%d", &x);
-    return x;
-}
+    char buf[SIZE];
+    int n;
 
+    if (fgets(buf, SIZE, stdin) == NULL)
+        return 0;
+    if (sscanf(buf, "%d", &n) != 1)
+        return -1;
+    return n;
+}
 int ask_double(double* value)
 {
     char buf[SIZE];
